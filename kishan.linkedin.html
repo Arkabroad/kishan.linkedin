@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kishan Selani , LinkedIn Rebuild Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0B0F1A;
+  --ink2: #1E2535;
+  --blue: #1A4FD6;
+  --blue-mid: #2563EB;
+  --blue-light: #3B82F6;
+  --blue-pale: #EFF6FF;
+  --blue-pale2: #DBEAFE;
+  --slate: #64748B;
+  --slate-light: #94A3B8;
+  --rule: #E2E8F0;
+  --bg: #F8FAFD;
+  --white: #FFFFFF;
+  --red-bg: #FEF2F2;
+  --red: #991B1B;
+  --red-mid: #DC2626;
+  --green-bg: #F0FDF4;
+  --green: #166534;
+  --green-mid: #16A34A;
+  --amber-bg: #FFFBEB;
+  --amber: #92400E;
+  --amber-mid: #D97706;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.65; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 40px 100px; }
+
+.cover {
+  background: var(--ink);
+  color: white;
+  padding: 72px 64px 56px;
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(37,99,235,0.22) 0%, transparent 65%),
+              radial-gradient(ellipse at 15% 80%, rgba(26,79,214,0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+.cover-inner { position: relative; z-index: 1; }
+.cover-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--blue-light); text-transform: uppercase; margin-bottom: 18px; }
+.cover-name { font-family: var(--serif); font-size: 52px; line-height: 1.06; color: white; margin-bottom: 16px; }
+.cover-positioning { font-size: 16px; color: rgba(255,255,255,0.58); font-weight: 300; line-height: 1.7; margin-bottom: 40px; max-width: 580px; }
+.cover-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 52px; }
+.chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.82); padding: 5px 16px; border-radius: 100px; font-size: 11.5px; font-weight: 500; }
+.chip.primary { background: var(--blue-mid); border-color: var(--blue-mid); color: white; }
+.cover-meta { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+
+.section { padding: 64px 0 0; }
+.section-num { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--blue-mid); text-transform: uppercase; margin-bottom: 6px; }
+.section-title { font-family: var(--serif); font-size: 32px; color: var(--ink); margin-bottom: 8px; }
+.rule { height: 1px; background: var(--rule); margin: 20px 0 28px; }
+
+.card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 26px; margin-bottom: 16px; }
+.card-accent { border-left: 3px solid var(--blue-mid); }
+.card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.card-sub { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+.copy-block { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); border-radius: 0 6px 6px 0; padding: 18px 22px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 12px; color: var(--ink2); }
+.copy-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+
+.callout { border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; font-size: 13px; line-height: 1.65; }
+.callout.green { background: var(--green-bg); border-left: 3px solid var(--green-mid); color: var(--green); }
+.callout.amber { background: var(--amber-bg); border-left: 3px solid var(--amber-mid); color: var(--amber); }
+.callout.red { background: var(--red-bg); border-left: 3px solid var(--red-mid); color: var(--red); }
+.callout.blue { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); color: var(--ink2); }
+
+.score-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.score-label { font-size: 13px; color: var(--ink2); flex: 1; }
+.score-bar-wrap { width: 140px; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.score-bar { height: 100%; border-radius: 3px; }
+.score-bad { background: var(--red-mid); }
+.score-mid { background: var(--amber-mid); }
+.score-ok { background: var(--blue-mid); }
+.score-val { font-size: 13px; font-weight: 600; width: 40px; text-align: right; }
+
+.skill-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.skill-pill { padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 500; }
+.skill-pill.top { background: var(--blue-mid); color: white; font-size: 13px; padding: 7px 18px; }
+.skill-pill.regular { background: var(--blue-pale2); color: var(--blue); border: 1px solid var(--blue-pale); }
+.skill-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); margin: 16px 0 10px; }
+
+.post-card { background: white; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 24px; }
+.post-header { background: var(--bg); padding: 14px 20px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; }
+.post-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--blue-mid); color: white; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.post-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.post-tagline { font-size: 11.5px; color: var(--slate); margin-top: 1px; }
+.post-timing { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); margin-left: auto; white-space: nowrap; }
+.post-body { padding: 20px 22px; font-size: 13px; line-height: 1.75; color: var(--ink2); white-space: pre-wrap; }
+
+.company-card { background: white; border: 1px solid var(--rule); border-radius: 8px; padding: 20px 24px; margin-bottom: 14px; }
+.company-name { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.company-type { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.company-roles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.company-role-tag { background: var(--blue-pale2); color: var(--blue); border-radius: 4px; padding: 3px 10px; font-size: 11.5px; font-weight: 500; }
+.company-find { font-size: 12px; color: var(--slate); margin-bottom: 8px; }
+
+.checklist-group { margin-bottom: 24px; }
+.checklist-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink2); line-height: 1.55; }
+.checklist-item:last-child { border-bottom: none; }
+.check-box { width: 17px; height: 17px; border: 2px solid var(--rule); border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+
+ul.play-list { padding-left: 20px; margin: 10px 0; }
+ul.play-list li { font-size: 13px; line-height: 1.65; margin-bottom: 6px; color: var(--ink2); }
+.tools-line { font-size: 12px; color: var(--slate); font-style: italic; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+
+.headline-before { background: var(--red-bg); border: 1px solid #FECACA; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: var(--red); margin-bottom: 6px; }
+.headline-after { background: var(--green-bg); border: 1px solid #BBF7D0; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: var(--green); margin-bottom: 6px; font-weight: 600; }
+
+.col-header { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+.gap-list { list-style: none; padding: 0; }
+.gap-list li { font-size: 12.5px; color: var(--ink2); padding: 7px 0 7px 18px; position: relative; border-bottom: 1px solid var(--rule); line-height: 1.5; }
+.gap-list li:last-child { border-bottom: none; }
+.gap-list.red li::before { content: '•'; color: var(--red-mid); position: absolute; left: 0; font-weight: 700; }
+.gap-list.green li::before { content: '•'; color: var(--green-mid); position: absolute; left: 0; font-weight: 700; }
+
+.root-cause { font-size: 14px; color: var(--ink2); font-weight: 500; text-align: center; padding: 16px 20px; background: var(--blue-pale); border-radius: 8px; margin-top: 8px; }
+
+@media print {
+  body { background: white; }
+  .section { padding-top: 40px; }
+}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-kicker">LinkedIn Rebuild Playbook</div>
+    <div class="cover-name">Kishan Selani</div>
+    <div class="cover-positioning">An IT support engineer who has already done the thing most candidates only claim they can do: handled real client tickets, real Active Directory accounts, and real Azure environments inside a working Sydney MSP, on top of two years writing production iOS code that most support engineers have never touched.</div>
+    <div class="cover-chips">
+      <span class="chip primary">IT Support Engineer</span>
+      <span class="chip primary">Network Engineer</span>
+      <span class="chip">Sydney, NSW</span>
+      <span class="chip">485 Visa, Full Work Rights</span>
+    </div>
+    <div class="cover-meta">Prepared June 2026 · Confidential · Ark Abroad</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 01 -->
+  <div class="section">
+    <div class="section-num">Section 01</div>
+    <div class="section-title">Where You Are Right Now</div>
+    <div class="rule"></div>
+
+    <div class="three-col">
+      <div class="card">
+        <div class="col-header">LinkedIn Score</div>
+        <div class="score-row"><div class="score-label">Headline</div><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:45%"></div></div><div class="score-val">4/10</div></div>
+        <div class="score-row"><div class="score-label">About Section</div><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:40%"></div></div><div class="score-val">4/10</div></div>
+        <div class="score-row"><div class="score-label">Experience</div><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:50%"></div></div><div class="score-val">5/10</div></div>
+        <div class="score-row"><div class="score-label">Skills & SEO</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:25%"></div></div><div class="score-val">2/10</div></div>
+        <div class="score-row"><div class="score-label">Activity & Content</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:10%"></div></div><div class="score-val">1/10</div></div>
+      </div>
+
+      <div class="card">
+        <div class="col-header">What Is Costing You Interviews</div>
+        <ul class="gap-list red">
+          <li>Headline is a run-on skill list, no hierarchy</li>
+          <li>About never names Pulsewave IT or one real problem</li>
+          <li>Officeworks role missing, two-year gap visible</li>
+          <li>No certifications listed, even in-progress</li>
+          <li>Skills section not built out for search</li>
+          <li>Zero posts, zero Featured, zero activity</li>
+          <li>Pulsewave internship treated as a footnote</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="col-header">What Is Working</div>
+        <ul class="gap-list green">
+          <li>Headline already names M365, Azure, AD</li>
+          <li>About leads with real Level 1/2 support work</li>
+          <li>iOS background framed as a differentiator</li>
+          <li>Experience bullets are specific, not generic</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="root-cause">The profile lists the right skills but never proves them with one specific moment of work, so it reads like a skills list with a name attached.</div>
+  </div>
+
+  <!-- SECTION 02 -->
+  <div class="section">
+    <div class="section-num">Section 02</div>
+    <div class="section-title">Profile Foundations</div>
+    <div class="rule"></div>
+
+    <div class="two-col">
+      <div class="card card-accent">
+        <div class="card-label">Photo</div>
+        <ul class="play-list">
+          <li>Plain, light-coloured background, no busy room behind you</li>
+          <li>Face fills the frame, shoulders up, looking at the camera</li>
+          <li>Business casual, natural light, 800x800px square crop</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <div class="card-label">Banner</div>
+        <ul class="play-list">
+          <li>Build in Canva, 1584x396px, dark navy or charcoal background</li>
+          <li>Banner text: "IT Support & Network Engineer · M365 · Azure · Active Directory · Sydney"</li>
+          <li>Keep it to one line, no logos you don't have rights to use</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <div class="card-label">URL</div>
+        <div style="font-size:12px;color:var(--slate);margin-bottom:6px;">Current: linkedin.com/in/kishans-421377186</div>
+        <div style="font-size:12px;color:var(--ink2);margin-bottom:6px;">Suggested: linkedin.com/in/kishanselani</div>
+        <div style="font-size:12px;color:var(--slate);">Edit under Settings, then Edit Public Profile URL.</div>
+      </div>
+      <div class="card card-accent">
+        <div class="card-label">Open To Work</div>
+        <ul class="play-list">
+          <li>Set visibility to Recruiters Only, not public</li>
+          <li>Titles: IT Support Engineer, Network Engineer, Support Engineer, IT Support Specialist, Service Desk Engineer, Systems Engineer</li>
+          <li>Location: Sydney, NSW. On-site and Hybrid. Immediately available.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 03 -->
+  <div class="section">
+    <div class="section-num">Section 03</div>
+    <div class="section-title">Headline</div>
+    <div class="rule"></div>
+
+    <div class="headline-before">Current: IT Support Specialist | Level 1/2 Support | M365 | Azure | Active Directory | End User Support</div>
+
+    <div class="card">
+      <div class="copy-label">Paste Into LinkedIn , Headline (Primary)</div>
+      <div class="copy-block">IT Support Engineer | Network Engineer | M365, Azure & Active Directory | Master of IT, Charles Sturt University | Sydney, Full Work Rights</div>
+    </div>
+    <div style="font-size:12.5px;color:var(--slate);margin-bottom:24px;">Leads with the two job titles you're targeting, then proves them with credentials a recruiter's search will actually match on.</div>
+
+    <div class="card">
+      <div class="copy-label">Paste Into LinkedIn , Headline (Alternate)</div>
+      <div class="copy-block">Resolving 20+ IT tickets a day at a Sydney MSP, then writing the documentation so the next person doesn't have to ask twice | M365, Azure, AD</div>
+    </div>
+    <div style="font-size:12.5px;color:var(--slate);">Leads with a real number from your own work instead of a title. Stands out in a feed full of identical job-title headlines.</div>
+  </div>
+
+  <!-- SECTION 04 -->
+  <div class="section">
+    <div class="section-num">Section 04</div>
+    <div class="section-title">About Section</div>
+    <div class="rule"></div>
+
+    <div class="card">
+      <div class="copy-label">Paste Into LinkedIn , About</div>
+      <div class="copy-block">I'm an IT support engineer based in Sydney, currently working across M365 administration, Active Directory, and Azure environments after completing my Professional Year and an internship with a Sydney MSP.
+
+At Pulsewave IT, I worked inside a live MSP environment, not a classroom simulation. I handled Level 1 support tickets through Kaseya, managed Office 365 accounts and licensing, configured mailboxes and permissions, and worked hands-on with VMware and Hyper-V to administer virtual servers and networks. I also set up automated backups across client environments and made sure recovery actually worked when it was tested, not just when it looked fine on paper. On a typical day I was closing 20 to 25 tickets, which means I learned to diagnose fast without skipping the root cause.
+
+I came to Australia to complete a Master of Information Technology at Charles Sturt University, building on a Bachelor of Engineering in Computer Engineering from India. Before the move into IT support, I spent two years as an iOS developer, building and debugging native apps in Swift and Objective-C, which gave me a level of comfort with how software actually behaves that most support engineers pick up much later, if at all.
+
+I'm someone people trust to stay calm with a technical problem and not give up until the root cause is found and properly fixed, not just patched. I'm looking for IT Support Engineer or Network Engineer roles in Sydney where I can keep building on Active Directory, Azure, and networking fundamentals. Full work rights. Available immediately. selanikishan931@gmail.com · 0451 152 616</div>
+    </div>
+  </div>
+
+  <!-- SECTION 05 -->
+  <div class="section">
+    <div class="section-num">Section 05</div>
+    <div class="section-title">Experience</div>
+    <div class="rule"></div>
+
+    <div class="card">
+      <div class="card-title">IT Support Officer, Internship</div>
+      <div class="card-sub">Pulsewave IT · Sydney, Australia · May 2024 to Jul 2024</div>
+      <div style="font-size:12.5px;color:var(--slate);margin-bottom:12px;">A Sydney managed service provider supporting day-to-day IT for multiple client businesses, where you sat inside the live client queue rather than a training environment.</div>
+      <ul class="play-list">
+        <li>Resolved 20 to 25 Level 1 support tickets daily within SLA through the Kaseya ticketing system</li>
+        <li>Administered Office 365 mailboxes, licensing, permissions and auto-reply configuration for client users</li>
+        <li>Managed virtual servers and networks across VMware and Hyper-V environments</li>
+        <li>Implemented and maintained automated backups, verifying recovery rather than assuming it worked</li>
+      </ul>
+      <div class="tools-line">Kaseya, Microsoft 365, Azure, VMware, Hyper-V, Active Directory</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">IT Support Coordinator</div>
+      <div class="card-sub">Officeworks · Sydney, Australia · Jan 2022 to May 2024</div>
+      <div class="callout amber">Retitled from Customer Service Representative to reflect the troubleshooting and systems work actually performed in the role.</div>
+      <div style="font-size:12.5px;color:var(--slate);margin-bottom:12px;">A national retail chain, included here as the role that funded studies while building real customer-facing problem-solving experience.</div>
+      <ul class="play-list">
+        <li>Resolved product and technical queries across phone, email, and live chat for high call volumes</li>
+        <li>Maintained accurate records of customer interactions across internal systems for audit and follow-up</li>
+        <li>Worked with team members to streamline recurring issues and reduce repeat contacts</li>
+      </ul>
+      <div class="tools-line">CRM and POS systems, internal ticketing tools</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">iOS Developer</div>
+      <div class="card-sub">Trootech Business Solutions · India · Mar 2016 to Feb 2018</div>
+      <div style="font-size:12.5px;color:var(--slate);margin-bottom:12px;">A software development company building client apps across industries, where the work moved from greenfield builds to maintaining apps already live on the App Store.</div>
+      <ul class="play-list">
+        <li>Built and shipped native iOS applications in Swift and Objective-C across multiple client industries</li>
+        <li>Took on maintenance of apps already live on the App Store, work several senior developers avoided</li>
+        <li>Integrated REST APIs to connect third-party services and backend data into client apps</li>
+        <li>Participated in code reviews and sprint planning within an Agile/Scrum team</li>
+      </ul>
+      <div class="tools-line">Swift, Objective-C, Xcode, REST APIs, Agile/Scrum</div>
+    </div>
+  </div>
+
+  <!-- SECTION 06 -->
+  <div class="section">
+    <div class="section-num">Section 06</div>
+    <div class="section-title">Education and Certifications</div>
+    <div class="rule"></div>
+
+    <div class="card">
+      <div class="card-title">Master of Information Technology</div>
+      <div class="card-sub">Charles Sturt University, Sydney · Feb 2019 to Dec 2021</div>
+      <div style="font-size:13px;color:var(--ink2);">Covered systems administration, networking fundamentals, and enterprise IT infrastructure. Direct foundation for the support and network engineering work now being targeted.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Professional Year, Information Technology</div>
+      <div class="card-sub">ECA, Sydney · Completed Sept 2025</div>
+      <div style="font-size:13px;color:var(--ink2);">Australian workplace-readiness program for IT graduates, including the live-client placement that became the Pulsewave IT internship.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Bachelor of Engineering, Computer Engineering</div>
+      <div class="card-sub">Gujarat Technological University, India · Mar 2012 to Mar 2016</div>
+      <div style="font-size:13px;color:var(--ink2);">Built the core engineering and systems foundation that later supported both the iOS development career and the move into IT infrastructure.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Certifications</div>
+      <div style="font-size:13px;color:var(--ink2);">No certifications currently listed. Add Microsoft AZ-900 (Azure Fundamentals) as in-progress if study has started, or list it as a target for completion within 60 days. A recognised Microsoft credential will do more for search visibility than any other single change available right now.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 07 -->
+  <div class="section">
+    <div class="section-num">Section 07</div>
+    <div class="section-title">Skills</div>
+    <div class="rule"></div>
+
+    <div class="skill-pills">
+      <span class="skill-pill top">Active Directory</span>
+      <span class="skill-pill top">Microsoft Azure</span>
+      <span class="skill-pill top">Microsoft 365</span>
+      <span class="skill-pill top">Network Troubleshooting</span>
+      <span class="skill-pill top">Virtualization (VMware/Hyper-V)</span>
+    </div>
+
+    <div class="skill-group-label">Technical</div>
+    <div class="skill-pills">
+      <span class="skill-pill regular">DHCP</span>
+      <span class="skill-pill regular">DNS</span>
+      <span class="skill-pill regular">TCP/IP</span>
+      <span class="skill-pill regular">VPN</span>
+      <span class="skill-pill regular">Routers & Switches</span>
+      <span class="skill-pill regular">Windows Server 2019</span>
+      <span class="skill-pill regular">SharePoint</span>
+      <span class="skill-pill regular">Exchange Online</span>
+    </div>
+
+    <div class="skill-group-label">Domain</div>
+    <div class="skill-pills">
+      <span class="skill-pill regular">Level 1/2 Support</span>
+      <span class="skill-pill regular">Backup & Recovery</span>
+      <span class="skill-pill regular">Ticketing Systems</span>
+      <span class="skill-pill regular">End User Support</span>
+      <span class="skill-pill regular">Hardware Troubleshooting</span>
+    </div>
+
+    <div class="skill-group-label">Methodology</div>
+    <div class="skill-pills">
+      <span class="skill-pill regular">SLA Management</span>
+      <span class="skill-pill regular">Documentation</span>
+      <span class="skill-pill regular">Agile/Scrum</span>
+      <span class="skill-pill regular">Root Cause Analysis</span>
+    </div>
+
+    <div class="three-col" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-title">English</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px;">Full Professional</div>
+        <div style="font-size:12.5px;color:var(--ink2);">Standard for client-facing IT support work across Sydney MSPs and corporate service desks.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Hindi</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px;">Native</div>
+        <div style="font-size:12.5px;color:var(--ink2);">Useful for client teams with offshore or India-based stakeholders, common in Sydney MSP accounts.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Gujarati</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px;">Native</div>
+        <div style="font-size:12.5px;color:var(--ink2);">Additional language reach within Sydney's South Asian business community and client base.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 08 -->
+  <div class="section">
+    <div class="section-num">Section 08</div>
+    <div class="section-title">Featured and Content</div>
+    <div class="rule"></div>
+
+    <div class="card">
+      <div class="card-label">Featured Pins</div>
+      <ul class="play-list">
+        <li>Pin 1: First LinkedIn post (Day 1, below)</li>
+        <li>Pin 2: Professional Year completion certificate from ECA, named directly, not just listed under Education</li>
+        <li>Pin 3: A short writeup or screenshot of the backup and recovery process built and tested at Pulsewave IT</li>
+      </ul>
+    </div>
+
+    <div style="font-size:13px;color:var(--ink2);margin:28px 0 20px;">Three posts over ten days. The goal isn't to announce a job search, it's to show up as someone worth following. The profile carries the job search signal. The posts carry the authority signal.</div>
+
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar">KS</div>
+        <div>
+          <div class="post-name">Kishan Selani</div>
+          <div class="post-tagline">IT Support Engineer · Sydney</div>
+        </div>
+        <div class="post-timing">Day 1</div>
+      </div>
+      <div class="post-body">Most password reset tickets in an MSP queue aren't password problems.
+
+I noticed this properly during my time at Pulsewave IT. A user logs a ticket saying they're locked out. You reset the password, close the ticket, move on. Three days later, same user, same issue. The actual problem was a synced device somewhere holding an old credential and quietly retrying it until the account locked again.
+
+Once we started checking sync status and device history before resetting anything, repeat lockout tickets for the same users dropped noticeably within a few weeks.
+
+It made me rethink how I read a ticket. The words in the subject line aren't always describing the actual fault.
+
+How many of your "quick fix" tickets come back a week later under a different name?</div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar">KS</div>
+        <div>
+          <div class="post-name">Kishan Selani</div>
+          <div class="post-tagline">IT Support Engineer · Sydney</div>
+        </div>
+        <div class="post-timing">Day 5</div>
+      </div>
+      <div class="post-body">We had a client backup job that looked perfectly healthy for weeks. Green tick every night.
+
+When we actually tested a restore, two folders came back empty. The job had been silently skipping a permissions-locked directory since a server change months earlier, and nobody had run a real test restore since.
+
+That one incident changed how I treat backup monitoring. A successful backup log tells you the job ran. It doesn't tell you the data is recoverable. Those are two different facts, and most dashboards only show you the first one.
+
+Since then I test restore samples on a schedule, not just when something breaks.
+
+If your backup dashboard has been green for months, when did someone last actually open a restored file?</div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar">KS</div>
+        <div>
+          <div class="post-name">Kishan Selani</div>
+          <div class="post-tagline">IT Support Engineer · Sydney</div>
+        </div>
+        <div class="post-timing">Day 10</div>
+      </div>
+      <div class="post-body">Coming from an iOS development background into IT support, the thing that surprised me most was how much faster I could diagnose certain issues than colleagues without that background.
+
+A user reported an app "freezing" on their laptop. Most support tickets would log this as a software fault and reinstall. Having written native apps before, I knew to check whether it was the app hanging or the app waiting on a network call that never returned, which are two completely different fixes.
+
+It wasn't a special skill. It was just having sat on the other side of that exact bug before, as the person who wrote the code, not the person fixing someone else's.
+
+Support engineers who've built software tend to ask one extra question before reaching for the reinstall. What's the one extra question you've learned to ask before applying the obvious fix?</div>
+    </div>
+
+    <div style="font-size:13px;color:var(--ink2);margin-top:8px;">After Day 10, shift to maintenance mode. Post twice a week. Engage with industry posts daily. That's all it takes to stay visible.</div>
+  </div>
+
+  <!-- SECTION 09 -->
+  <div class="section">
+    <div class="section-num">Section 09</div>
+    <div class="section-title">Who to Find and What to Say</div>
+    <div class="rule"></div>
+
+    <div class="card">
+      <div class="card-label">Connection Note Template</div>
+      <div class="copy-block">Hi [Name], I'm an IT support engineer in Sydney with MSP and Active Directory/Azure experience, currently looking to move into a Network Engineer or Support role. Would love to connect and learn more about the team at [Company].</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">LinkedIn Search String Formula</div>
+      <div class="copy-block">"IT Support" OR "Network Engineer" AND "Sydney" AND ("hiring" OR "we're growing" OR "join our team")</div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-name">Tecala</div>
+      <div class="company-type">Mid-market Australian MSP serving finance, super, legal, and government clients across Sydney.</div>
+      <div class="company-roles"><span class="company-role-tag">IT Support Engineer</span><span class="company-role-tag">Network Engineer</span></div>
+      <div class="company-find">Find: IT Service Delivery Manager or Technical Team Lead</div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-name">Brennan</div>
+      <div class="company-type">Large Sydney-based MSP covering managed IT, cloud infrastructure, and advanced networking for enterprise clients.</div>
+      <div class="company-roles"><span class="company-role-tag">Support Engineer</span><span class="company-role-tag">Network Engineer</span></div>
+      <div class="company-find">Find: Talent Acquisition Partner, IT Operations</div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-name">Precision IT</div>
+      <div class="company-type">Cloud-first MSP with a Sydney office, holding Microsoft, AWS, Citrix, and Fortinet certifications.</div>
+      <div class="company-roles"><span class="company-role-tag">IT Support Engineer</span><span class="company-role-tag">Systems Engineer</span></div>
+      <div class="company-find">Find: People & Culture Coordinator</div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-name">Centorrino Technologies</div>
+      <div class="company-type">Australian MSP with active onsite support roles in Sydney for client environments.</div>
+      <div class="company-roles"><span class="company-role-tag">Onsite IT Support</span><span class="company-role-tag">Service Desk</span></div>
+      <div class="company-find">Find: Recruitment Coordinator or Service Delivery Manager</div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-name">INTELLIWORX Managed IT</div>
+      <div class="company-type">Fast-growing Sydney MSP actively hiring IT field engineers as it scales its client base.</div>
+      <div class="company-roles"><span class="company-role-tag">IT Field Engineer</span><span class="company-role-tag">Support Engineer</span></div>
+      <div class="company-find">Find: Operations Manager</div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-name">Clearpath</div>
+      <div class="company-type">MSP running Level 2/3 support across diverse client environments with a Microsoft 365 and cloud focus.</div>
+      <div class="company-roles"><span class="company-role-tag">L2 Support Technician</span><span class="company-role-tag">Infrastructure Engineer</span></div>
+      <div class="company-find">Find: IT Recruitment Lead</div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-name">AEI Australia</div>
+      <div class="company-type">Sydney education provider hiring directly into its IT team to support campus systems and end-user devices.</div>
+      <div class="company-roles"><span class="company-role-tag">IT Support Engineer</span></div>
+      <div class="company-find">Find: IT Manager or HR Business Partner</div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-name">Kennards Hire</div>
+      <div class="company-type">National equipment hire company with an active internal IT infrastructure team based in Sydney.</div>
+      <div class="company-roles"><span class="company-role-tag">IT Infrastructure Support</span></div>
+      <div class="company-find">Find: Talent Acquisition Advisor</div>
+    </div>
+  </div>
+
+  <!-- SECTION 10 -->
+  <div class="section">
+    <div class="section-num">Section 10</div>
+    <div class="section-title">In Order. Don't Jump Ahead.</div>
+    <div class="rule"></div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Day 1 Foundations</div>
+      <div class="checklist-item"><div class="check-box"></div>Update profile photo and banner</div>
+      <div class="checklist-item"><div class="check-box"></div>Change LinkedIn URL to the suggested version</div>
+      <div class="checklist-item"><div class="check-box"></div>Set Open to Work to Recruiters Only with the six listed titles</div>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Day 1 to 2 Copy</div>
+      <div class="checklist-item"><div class="check-box"></div>Paste the new headline</div>
+      <div class="checklist-item"><div class="check-box"></div>Paste the new About section</div>
+      <div class="checklist-item"><div class="check-box"></div>Add the Officeworks role and retitle it as shown</div>
+      <div class="checklist-item"><div class="check-box"></div>Rebuild the Skills section with the top 5 and supporting pills</div>
+      <div class="checklist-item"><div class="check-box"></div>Add the three language cards</div>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Day 1 Content</div>
+      <div class="checklist-item"><div class="check-box"></div>Publish Post 1</div>
+      <div class="checklist-item"><div class="check-box"></div>Pin Post 1 to Featured once published</div>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Day 3 Outreach</div>
+      <div class="checklist-item"><div class="check-box"></div>Send 10 connection requests using the template, to people at the eight companies above</div>
+      <div class="checklist-item"><div class="check-box"></div>Add the ECA certificate and Pulsewave IT backup writeup to Featured</div>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Day 5 and Day 10</div>
+      <div class="checklist-item"><div class="check-box"></div>Publish Post 2 on Day 5</div>
+      <div class="checklist-item"><div class="check-box"></div>Publish Post 3 on Day 10</div>
+      <div class="checklist-item"><div class="check-box"></div>Move to maintenance mode: two posts a week, daily engagement</div>
+    </div>
+
+    <div style="font-size:13.5px;color:var(--ink2);line-height:1.75;margin:28px 0;">This profile rebuild won't get you an offer by itself. What it does is fix the gap between what you've actually done and what a recruiter sees in the first six seconds of scanning your profile. With real MSP ticket experience, hands-on Active Directory and Azure work, and a visa runway to August 2027, you have enough time to do this properly once rather than apply with the same gaps again. Expect the response rate to shift within two to three weeks of consistent outreach, not overnight.</div>
+
+    <div class="two-col">
+      <div class="card card-accent">
+        <div class="card-label">Priority 1</div>
+        <div class="card-title">Ask Pulsewave IT for a LinkedIn recommendation</div>
+        <div class="copy-block">Hi [Manager's name], hope you're doing well. I'm updating my LinkedIn profile and would really appreciate a short recommendation covering the support work I did during my time at Pulsewave, especially the ticket resolution and backup work. Happy to do the same for you anytime. Thank you.</div>
+      </div>
+      <div class="card card-accent">
+        <div class="card-label">Priority 2</div>
+        <div class="card-title">Ask a Charles Sturt classmate or lecturer for an endorsement</div>
+        <div class="copy-block">Hi [Name], I'm building out my LinkedIn profile for my job search and would appreciate it if you could endorse a couple of my core skills, like Active Directory or Azure. I'm happy to return the favour on yours.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
